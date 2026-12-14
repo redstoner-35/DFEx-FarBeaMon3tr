@@ -65,7 +65,7 @@ xdata BattVshowFSMDef VshowFSMState;
 /****************************************************************************/
 /*	Local variable definitions('static')
 ****************************************************************************/
-static unsigned char BattShowTimer; //电池电量显示计时
+static xdata unsigned char BattShowTimer; //电池电量显示计时
 static unsigned char OneLMShowBattStateTimer; //1LM模式下显示电池状态的计时器
 static xdata AverageCalcDef BattVolt;	
 static xdata unsigned char LowVoltStrobeTIM;
@@ -328,6 +328,7 @@ void TriggerVshowDisplay(void)
 	if(VshowFSMState!=BattVdis_Waiting)return; //非等待显示状态禁止操作
 	VShowFSMPrepare();
 	//进行电压取样(缩放为LSB=0.01V)
+	IsReportingTemperature=0;
 	VbattSample=(int)(Data.RawBattVolt*100); 		
 	}		
 

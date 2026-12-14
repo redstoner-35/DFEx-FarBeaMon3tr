@@ -28,6 +28,7 @@
 #include "SysConfig.h"
 #include "SideKey.h"
 #include "LowVoltProt.h"
+#include "Sleep.h"
 
 /****************************************************************************/
 /*	Local pre-processor symbols/macros - for Parameter Definition
@@ -55,6 +56,7 @@ static void EnterExitLock(void)
 	DisplayLockedTIM=8; //指示锁定状态切换
 	SysMode=!SysMode?Operation_Locked:Operation_Normal;
 	SaveSysConfig(0);
+	ResetSleepTimer();  //进入和退出锁定之前执行加载延时，确保系统正常工作
 	}
 	
 //进入退出战术切换
@@ -62,6 +64,7 @@ static void EnterExitTac(void)
 	{
 	DisplayLockedTIM=2; //指示战术切换
 	SysMode=!SysMode?Operation_TacTurbo:Operation_Normal;
+	ResetSleepTimer();  //进入战术模式和退出需要重置系统延时定时器
 	}	
 
 /****************************************************************************/

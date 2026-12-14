@@ -426,7 +426,7 @@ bit QuadClickSel;     //四击动作选择，0=战术模式，1=走夜路+远光狗制裁模式
 /****************************************************************************/
 /*	Global variable definitions - Special Timers
 ****************************************************************************/		
-xdata unsigned char DisplayLockedTIM; //锁定和战术模式进入退出显示	
+unsigned char DisplayLockedTIM; //锁定和战术模式进入退出显示	
 	
 	
 /****************************************************************************/
@@ -607,7 +607,6 @@ void ModeFSMInit(void)
   else ReportError(Fault_RampConfigError);
 	//复位变量和一部分模块
 	DisplayLockedTIM=0;
-	IsSlowFading=0;
 	SetupFSMState=SetupMenu_InACT;            //复位设置状态机
 	RampDIVCNT=RampAdjustDividingFactor; 			//复位分频计数器	
 	}	

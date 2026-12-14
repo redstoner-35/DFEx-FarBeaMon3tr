@@ -120,7 +120,7 @@ extern ModeStrDef *CurrentMode; //当前模式结构体
 extern xdata ModeIdxDef LastSpecialMode; //特殊功能挡位
 extern xdata ModeIdxDef LastMode; //上一个挡位	
 extern SysConfigDef SysCfg; //无极调光配置	
-extern xdata unsigned char DisplayLockedTIM; //锁定提示计时器
+extern unsigned char DisplayLockedTIM; //锁定提示计时器
 	
 /************************************************************************************/
 /* Extern Functions definition - Initialization */

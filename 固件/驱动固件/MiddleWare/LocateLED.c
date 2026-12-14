@@ -21,6 +21,7 @@
 #include "ModeControl.h"
 #include "PinDefs.h"
 #include "SideKey.h"
+#include "FastOp.h"
 #include "cms8s6990.h"
 
 /****************************************************************************/
@@ -68,8 +69,8 @@ static void LoopAddSysIndex(void)
 	if(LocLEDState==LocateLED_SelFading)buf=SysCfg.FadingCfg;
 	else buf=SysCfg.LocatorCfg;
 	//循环自增(0-3)
-	if(buf&0x04)buf=0;
-	else buf++;
+	buf++;
+	if(IsLargerThanThreeU8(buf))buf=0; //index 0到3自增
 	//写回去
 	if(LocLEDState==LocateLED_SelFading)SysCfg.FadingCfg=(ShutdownFadingDef)buf;
 	else SysCfg.LocatorCfg=(LocLEDEditDef)buf;	

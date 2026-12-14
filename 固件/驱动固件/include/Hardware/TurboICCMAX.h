@@ -101,7 +101,7 @@
 			//使用NBT160灯珠，为了保护金线避免金线被炸断，限制爆闪功率至每灯珠120W		
 	    #if (defined(USING_LED_FV7011I)|defined(USING_LED_NBT160))
 			  
-				#define StrobeICCMAX 34000
+				#define StrobeICCMAX 34500
 				
 	    //全功率爆闪，极亮电流等于爆闪电流或者爆闪电流使用自定义
 	    #elif defined(CustomStrobeCurrent)
